@@ -1,5 +1,5 @@
-// Core tables generated from Supabase; trading tables added by hand until the trading-hub project exists.
-// Regenerate from the trading-hub Supabase project after schema changes.
+// Core tables generated from Supabase; trading tables added by hand until the Ivan Auto Trading Platform project exists.
+// Regenerate from the Ivan Auto Trading Platform Supabase project after schema changes.
 export type Json =
   | string
   | number

@@ -1,4 +1,4 @@
--- PRODUCT migration (trading-hub). Paper trading, safety limits and the off switch.
+-- PRODUCT migration (Ivan Auto Trading Platform). Paper trading, safety limits and the off switch.
 --
 -- Every order goes through public.place_paper_order(). It checks the off switch, the max trade size,
 -- the daily loss limit and the daily order count, then fills, all in one transaction inside the

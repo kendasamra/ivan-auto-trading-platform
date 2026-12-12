@@ -3,11 +3,11 @@ import type { ProductConfig } from "@/core/config";
 import { tradingNav } from "@/modules/trading/nav";
 
 export const product: ProductConfig = {
-  name: "Trading Hub",
+  name: "Ivan Auto Trading Platform",
   logoIcon: CandlestickChart,
   description: "Personal paper trading for crypto, forex and stocks, with price alerts and hard safety limits.",
   homePath: "/dashboard",
-  // Personal use: invite-only. The trading-hub migration sets the database to match.
+  // Personal use: invite-only. The trading migration sets the database to match.
   access: { publicSignup: false },
   nav: tradingNav,
   landing: {

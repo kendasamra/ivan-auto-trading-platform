@@ -1,4 +1,4 @@
-# Trading Hub
+# Ivan Auto Trading Platform
 
 Personal paper trading for crypto, forex and stocks, built on [core-template](https://github.com/kendasamra/core-template).
 Paper only: no order is ever sent to a broker.
