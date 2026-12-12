@@ -48,7 +48,7 @@ must not be added without a database risk gate in front of it (the same checks a
 2. Allowlist your email (the app is invite-only):
    `insert into private.signup_allowlist (email, note) values ('you@example.com', 'owner');`
 3. Copy `.env.example` to `.env.local` and fill in the URL and publishable key (plus Alpaca keys for stocks).
-4. Regenerate `db/database.types.ts` from the project (the trading types are hand-written until then).
+4. After schema changes, regenerate `db/database.types.ts` from the Supabase project.
 5. `npm install`, `npm run dev`, sign up, create your workspace, open the paper account.
 
 The core is documented in `core/README.md`.

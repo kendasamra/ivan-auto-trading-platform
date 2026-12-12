@@ -1,5 +1,4 @@
-// Core tables generated from Supabase; trading tables added by hand until the Ivan Auto Trading Platform project exists.
-// Regenerate from the Ivan Auto Trading Platform Supabase project after schema changes.
+// Generated from the Ivan Auto Trading Platform Supabase project. Regenerate after schema changes.
 export type Json =
   | string
   | number
@@ -36,223 +35,15 @@ export type Database = {
           day?: string
           start_equity?: number
         }
-        Relationships: []
-      }
-      orders: {
-        Row: {
-          account_id: string
-          asset_class: Database["public"]["Enums"]["asset_class"] | null
-          created_at: string
-          id: string
-          notional: number | null
-          org_id: string
-          placed_by: string | null
-          price: number | null
-          qty: number
-          realized_pnl: number | null
-          reject_reason: string | null
-          side: Database["public"]["Enums"]["order_side"]
-          source: Database["public"]["Enums"]["order_source"]
-          status: Database["public"]["Enums"]["order_status"]
-          symbol: string
-        }
-        ComputedFields: never
-        Insert: {
-          account_id: string
-          asset_class?: Database["public"]["Enums"]["asset_class"] | null
-          created_at?: string
-          id?: string
-          notional?: number | null
-          org_id: string
-          placed_by?: string | null
-          price?: number | null
-          qty: number
-          realized_pnl?: number | null
-          reject_reason?: string | null
-          side: Database["public"]["Enums"]["order_side"]
-          source?: Database["public"]["Enums"]["order_source"]
-          status: Database["public"]["Enums"]["order_status"]
-          symbol: string
-        }
-        Update: {
-          account_id?: string
-          asset_class?: Database["public"]["Enums"]["asset_class"] | null
-          created_at?: string
-          id?: string
-          notional?: number | null
-          org_id?: string
-          placed_by?: string | null
-          price?: number | null
-          qty?: number
-          realized_pnl?: number | null
-          reject_reason?: string | null
-          side?: Database["public"]["Enums"]["order_side"]
-          source?: Database["public"]["Enums"]["order_source"]
-          status?: Database["public"]["Enums"]["order_status"]
-          symbol?: string
-        }
-        Relationships: []
-      }
-      positions: {
-        Row: {
-          account_id: string
-          asset_class: Database["public"]["Enums"]["asset_class"]
-          avg_price: number
-          org_id: string
-          qty: number
-          realized_pnl: number
-          symbol: string
-          updated_at: string
-        }
-        ComputedFields: never
-        Insert: {
-          account_id: string
-          asset_class: Database["public"]["Enums"]["asset_class"]
-          avg_price?: number
-          org_id: string
-          qty?: number
-          realized_pnl?: number
-          symbol: string
-          updated_at?: string
-        }
-        Update: {
-          account_id?: string
-          asset_class?: Database["public"]["Enums"]["asset_class"]
-          avg_price?: number
-          org_id?: string
-          qty?: number
-          realized_pnl?: number
-          symbol?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      risk_events: {
-        Row: {
-          actor: string | null
-          created_at: string
-          detail: Json
-          id: number
-          kind: string
-          org_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          actor?: string | null
-          created_at?: string
-          detail?: Json
-          id?: number
-          kind: string
-          org_id: string
-        }
-        Update: {
-          actor?: string | null
-          created_at?: string
-          detail?: Json
-          id?: number
-          kind?: string
-          org_id?: string
-        }
-        Relationships: []
-      }
-      risk_settings: {
-        Row: {
-          disabled_reason: string | null
-          max_daily_loss: number
-          max_order_notional: number
-          max_orders_per_day: number
-          max_quote_age_seconds: number
-          org_id: string
-          timezone: string
-          trading_enabled: boolean
-          updated_at: string
-          updated_by: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          disabled_reason?: string | null
-          max_daily_loss?: number
-          max_order_notional?: number
-          max_orders_per_day?: number
-          max_quote_age_seconds?: number
-          org_id: string
-          timezone?: string
-          trading_enabled?: boolean
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Update: {
-          disabled_reason?: string | null
-          max_daily_loss?: number
-          max_order_notional?: number
-          max_orders_per_day?: number
-          max_quote_age_seconds?: number
-          org_id?: string
-          timezone?: string
-          trading_enabled?: boolean
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Relationships: []
-      }
-      trading_accounts: {
-        Row: {
-          cash: number
-          created_at: string
-          id: string
-          mode: string
-          name: string
-          org_id: string
-          starting_cash: number
-          updated_at: string
-        }
-        ComputedFields: never
-        Insert: {
-          cash: number
-          created_at?: string
-          id?: string
-          mode?: string
-          name?: string
-          org_id: string
-          starting_cash: number
-          updated_at?: string
-        }
-        Update: {
-          cash?: number
-          created_at?: string
-          id?: string
-          mode?: string
-          name?: string
-          org_id?: string
-          starting_cash?: number
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      watchlist: {
-        Row: {
-          asset_class: Database["public"]["Enums"]["asset_class"]
-          created_at: string
-          id: string
-          org_id: string
-          symbol: string
-        }
-        ComputedFields: never
-        Insert: {
-          asset_class: Database["public"]["Enums"]["asset_class"]
-          created_at?: string
-          id?: string
-          org_id: string
-          symbol: string
-        }
-        Update: {
-          asset_class?: Database["public"]["Enums"]["asset_class"]
-          created_at?: string
-          id?: string
-          org_id?: string
-          symbol?: string
-        }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "account_day_marks_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "trading_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       alert_events: {
         Row: {
@@ -373,6 +164,81 @@ export type Database = {
           },
           {
             foreignKeyName: "alert_rules_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invites: {
+        Row: {
+          accepted_at: string | null
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          invited_by: string | null
+          org_id: string
+          role: Database["public"]["Enums"]["org_role"]
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          created_at?: string
+          email: string
+          expires_at?: string
+          id?: string
+          invited_by?: string | null
+          org_id: string
+          role?: Database["public"]["Enums"]["org_role"]
+          token?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          created_at?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          invited_by?: string | null
+          org_id?: string
+          role?: Database["public"]["Enums"]["org_role"]
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invites_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      memberships: {
+        Row: {
+          created_at: string
+          org_id: string
+          role: Database["public"]["Enums"]["org_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          org_id: string
+          role?: Database["public"]["Enums"]["org_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          org_id?: string
+          role?: Database["public"]["Enums"]["org_role"]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "memberships_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
@@ -559,74 +425,69 @@ export type Database = {
           },
         ]
       }
-      invites: {
+      orders: {
         Row: {
-          accepted_at: string | null
+          account_id: string
+          asset_class: Database["public"]["Enums"]["asset_class"] | null
           created_at: string
-          email: string
-          expires_at: string
           id: string
-          invited_by: string | null
+          notional: number | null
           org_id: string
-          role: Database["public"]["Enums"]["org_role"]
-          token: string
+          placed_by: string | null
+          price: number | null
+          qty: number
+          realized_pnl: number | null
+          reject_reason: string | null
+          side: Database["public"]["Enums"]["order_side"]
+          source: Database["public"]["Enums"]["order_source"]
+          status: Database["public"]["Enums"]["order_status"]
+          symbol: string
         }
         ComputedFields: never
         Insert: {
-          accepted_at?: string | null
+          account_id: string
+          asset_class?: Database["public"]["Enums"]["asset_class"] | null
           created_at?: string
-          email: string
-          expires_at?: string
           id?: string
-          invited_by?: string | null
+          notional?: number | null
           org_id: string
-          role?: Database["public"]["Enums"]["org_role"]
-          token?: string
+          placed_by?: string | null
+          price?: number | null
+          qty: number
+          realized_pnl?: number | null
+          reject_reason?: string | null
+          side: Database["public"]["Enums"]["order_side"]
+          source?: Database["public"]["Enums"]["order_source"]
+          status: Database["public"]["Enums"]["order_status"]
+          symbol: string
         }
         Update: {
-          accepted_at?: string | null
+          account_id?: string
+          asset_class?: Database["public"]["Enums"]["asset_class"] | null
           created_at?: string
-          email?: string
-          expires_at?: string
           id?: string
-          invited_by?: string | null
+          notional?: number | null
           org_id?: string
-          role?: Database["public"]["Enums"]["org_role"]
-          token?: string
+          placed_by?: string | null
+          price?: number | null
+          qty?: number
+          realized_pnl?: number | null
+          reject_reason?: string | null
+          side?: Database["public"]["Enums"]["order_side"]
+          source?: Database["public"]["Enums"]["order_source"]
+          status?: Database["public"]["Enums"]["order_status"]
+          symbol?: string
         }
         Relationships: [
           {
-            foreignKeyName: "invites_org_id_fkey"
-            columns: ["org_id"]
+            foreignKeyName: "orders_account_id_fkey"
+            columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "organizations"
+            referencedRelation: "trading_accounts"
             referencedColumns: ["id"]
           },
-        ]
-      }
-      memberships: {
-        Row: {
-          created_at: string
-          org_id: string
-          role: Database["public"]["Enums"]["org_role"]
-          user_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          org_id: string
-          role?: Database["public"]["Enums"]["org_role"]
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          org_id?: string
-          role?: Database["public"]["Enums"]["org_role"]
-          user_id?: string
-        }
-        Relationships: [
           {
-            foreignKeyName: "memberships_org_id_fkey"
+            foreignKeyName: "orders_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
@@ -662,6 +523,55 @@ export type Database = {
         }
         Relationships: []
       }
+      positions: {
+        Row: {
+          account_id: string
+          asset_class: Database["public"]["Enums"]["asset_class"]
+          avg_price: number
+          org_id: string
+          qty: number
+          realized_pnl: number
+          symbol: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          asset_class: Database["public"]["Enums"]["asset_class"]
+          avg_price?: number
+          org_id: string
+          qty?: number
+          realized_pnl?: number
+          symbol: string
+          updated_at?: string
+        }
+        Update: {
+          account_id?: string
+          asset_class?: Database["public"]["Enums"]["asset_class"]
+          avg_price?: number
+          org_id?: string
+          qty?: number
+          realized_pnl?: number
+          symbol?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "positions_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "trading_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "positions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -686,6 +596,132 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      risk_events: {
+        Row: {
+          actor: string | null
+          created_at: string
+          detail: NonNullable<Json>
+          id: number
+          kind: string
+          org_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor?: string | null
+          created_at?: string
+          detail?: NonNullable<Json>
+          id?: never
+          kind: string
+          org_id: string
+        }
+        Update: {
+          actor?: string | null
+          created_at?: string
+          detail?: NonNullable<Json>
+          id?: never
+          kind?: string
+          org_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "risk_events_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      risk_settings: {
+        Row: {
+          disabled_reason: string | null
+          max_daily_loss: number
+          max_order_notional: number
+          max_orders_per_day: number
+          max_quote_age_seconds: number
+          org_id: string
+          timezone: string
+          trading_enabled: boolean
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          disabled_reason?: string | null
+          max_daily_loss?: number
+          max_order_notional?: number
+          max_orders_per_day?: number
+          max_quote_age_seconds?: number
+          org_id: string
+          timezone?: string
+          trading_enabled?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          disabled_reason?: string | null
+          max_daily_loss?: number
+          max_order_notional?: number
+          max_orders_per_day?: number
+          max_quote_age_seconds?: number
+          org_id?: string
+          timezone?: string
+          trading_enabled?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "risk_settings_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trading_accounts: {
+        Row: {
+          cash: number
+          created_at: string
+          id: string
+          mode: string
+          name: string
+          org_id: string
+          starting_cash: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cash: number
+          created_at?: string
+          id?: string
+          mode?: string
+          name?: string
+          org_id: string
+          starting_cash: number
+          updated_at?: string
+        }
+        Update: {
+          cash?: number
+          created_at?: string
+          id?: string
+          mode?: string
+          name?: string
+          org_id?: string
+          starting_cash?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trading_accounts_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       usage_events: {
         Row: {
@@ -729,62 +765,45 @@ export type Database = {
           },
         ]
       }
+      watchlist: {
+        Row: {
+          asset_class: Database["public"]["Enums"]["asset_class"]
+          created_at: string
+          id: string
+          org_id: string
+          symbol: string
+        }
+        ComputedFields: never
+        Insert: {
+          asset_class: Database["public"]["Enums"]["asset_class"]
+          created_at?: string
+          id?: string
+          org_id: string
+          symbol: string
+        }
+        Update: {
+          asset_class?: Database["public"]["Enums"]["asset_class"]
+          created_at?: string
+          id?: string
+          org_id?: string
+          symbol?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "watchlist_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      open_paper_account: { Args: { p_org: string; p_starting_cash: number }; Returns: string }
-      reset_paper_account: { Args: { p_org: string; p_starting_cash: number }; Returns: undefined }
-      mark_trading_day: { Args: { p_org: string }; Returns: undefined }
-      update_risk_settings: {
-        Args: {
-          p_org: string
-          p_max_order_notional: number
-          p_max_daily_loss: number
-          p_max_orders_per_day: number
-          p_max_quote_age_seconds: number
-          p_timezone: string
-        }
-        Returns: undefined
-      }
-      set_trading_enabled: { Args: { p_org: string; p_enabled: boolean; p_reason?: string }; Returns: undefined }
-      place_paper_order: {
-        Args: {
-          p_org: string
-          p_symbol: string
-          p_side: Database["public"]["Enums"]["order_side"]
-          p_qty: number
-          p_source?: Database["public"]["Enums"]["order_source"]
-        }
-        Returns: Json
-      }
       accept_invite: { Args: { p_token: string }; Returns: string }
-      metric_series: {
-        Args: { p_bucket?: string; p_days?: number; p_metric: string }
-        Returns: {
-          bucket: string
-          first_value: number
-          last_value: number
-          max_value: number
-          min_value: number
-          points: number
-        }[]
-      }
-      record_metric: {
-        Args: {
-          p_key: string
-          p_label: string
-          p_org: string
-          p_recorded_at?: string
-          p_source?: string
-          p_subject_id?: string
-          p_subject_type?: string
-          p_unit?: string
-          p_value: number
-        }
-        Returns: string
-      }
       create_organization: {
         Args: { p_name: string; p_slug: string }
         Returns: {
@@ -802,14 +821,73 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      mark_trading_day: { Args: { p_org: string }; Returns: undefined }
+      metric_series: {
+        Args: { p_bucket?: string; p_days?: number; p_metric: string }
+        Returns: {
+          bucket: string
+          first_value: number
+          last_value: number
+          max_value: number
+          min_value: number
+          points: number
+        }[]
+      }
+      open_paper_account: {
+        Args: { p_org: string; p_starting_cash: number }
+        Returns: string
+      }
+      place_paper_order: {
+        Args: {
+          p_org: string
+          p_qty: number
+          p_side: Database["public"]["Enums"]["order_side"]
+          p_source?: Database["public"]["Enums"]["order_source"]
+          p_symbol: string
+        }
+        Returns: Json
+      }
+      record_metric: {
+        Args: {
+          p_key: string
+          p_label: string
+          p_org: string
+          p_recorded_at?: string
+          p_source?: string
+          p_subject_id?: string
+          p_subject_type?: string
+          p_unit?: string
+          p_value: number
+        }
+        Returns: string
+      }
+      reset_paper_account: {
+        Args: { p_org: string; p_starting_cash: number }
+        Returns: undefined
+      }
+      set_trading_enabled: {
+        Args: { p_enabled: boolean; p_org: string; p_reason?: string }
+        Returns: undefined
+      }
+      update_risk_settings: {
+        Args: {
+          p_max_daily_loss: number
+          p_max_order_notional: number
+          p_max_orders_per_day: number
+          p_max_quote_age_seconds: number
+          p_org: string
+          p_timezone: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
+      alert_condition: "below" | "above" | "drops_by_pct" | "rises_by_pct"
+      alert_recipients: "me" | "admins" | "everyone"
       asset_class: "crypto" | "forex" | "stock"
       order_side: "buy" | "sell"
       order_source: "manual" | "strategy"
       order_status: "filled" | "rejected"
-      alert_condition: "below" | "above" | "drops_by_pct" | "rises_by_pct"
-      alert_recipients: "me" | "admins" | "everyone"
       org_role: "owner" | "admin" | "member"
     }
     CompositeTypes: {
@@ -851,6 +929,56 @@ export type Tables<
       : never
     : never
 
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
@@ -868,15 +996,32 @@ export type Enums<
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
     : never
 
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
 export const Constants = {
   public: {
     Enums: {
+      alert_condition: ["below", "above", "drops_by_pct", "rises_by_pct"],
+      alert_recipients: ["me", "admins", "everyone"],
       asset_class: ["crypto", "forex", "stock"],
       order_side: ["buy", "sell"],
       order_source: ["manual", "strategy"],
       order_status: ["filled", "rejected"],
-      alert_condition: ["below", "above", "drops_by_pct", "rises_by_pct"],
-      alert_recipients: ["me", "admins", "everyone"],
       org_role: ["owner", "admin", "member"],
     },
   },
