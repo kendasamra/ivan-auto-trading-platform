@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Distributor Hub design tokens.
+ * Calm slate neutrals, one confident blue accent, and semantic colors for
+ * market data: up (price/stock rising), down (falling) and warn (low stock).
+ */
+/*
+ * Design tokens. Light mode borrows from a component datasheet: paper, ink and fine rules.
+ * One accent: "trace" teal, after an oscilloscope trace. Amber is reserved for alerts;
+ * up/down are for price and stock moves only.
+ */
+:root {
+  --radius: 0.5rem;
+
+  --background: #f6f7f5;
+  --foreground: #131d26;
+  --card: #ffffff;
+  --card-foreground: #131d26;
+  --popover: #ffffff;
+  --popover-foreground: #131d26;
+  --primary: #0e7a74;
+  --primary-foreground: #f4fffd;
+  --secondary: #eceff0;
+  --secondary-foreground: #1c2833;
+  --muted: #eef0ed;
+  --muted-foreground: #5a6570;
+  --accent: #e6f1ef;
+  --accent-foreground: #0f2a2c;
+  --destructive: #c8433a;
+  --border: #dde2e0;
+  --input: #d3d9d8;
+  --ring: #0e7a74;
+
+  --up: #1d8f55;
+  --down: #c8433a;
+  --warn: #d9930d;
+
+  --chart-1: #0e7a74;
+  --chart-2: #3a6ea5;
+  --chart-3: #d9930d;
+  --chart-4: #7a5ca8;
+  --chart-5: #1d8f55;
+
+  --sidebar: #eff1ee;
+  --sidebar-foreground: #26323c;
+  --sidebar-border: #dde2e0;
+  --sidebar-accent: #e2e8e6;
+  --sidebar-accent-foreground: #131d26;
+}
+
+.dark {
+  --background: #0c1317;
+  --foreground: #e7ecea;
+  --card: #121b20;
+  --card-foreground: #e7ecea;
+  --popover: #141e24;
+  --popover-foreground: #e7ecea;
+  --primary: #2ec4b6;
+  --primary-foreground: #04201d;
+  --secondary: #1a252c;
+  --secondary-foreground: #e7ecea;
+  --muted: #172127;
+  --muted-foreground: #93a1a8;
+  --accent: #183034;
+  --accent-foreground: #dff7f3;
+  --destructive: #f06a5f;
+  --border: rgb(255 255 255 / 8%);
+  --input: rgb(255 255 255 / 12%);
+  --ring: #2ec4b6;
+
+  --up: #3ccb7f;
+  --down: #f06a5f;
+  --warn: #f2b33d;
+
+  --chart-1: #2ec4b6;
+  --chart-2: #6fa3dc;
+  --chart-3: #f2b33d;
+  --chart-4: #a98bdc;
+  --chart-5: #3ccb7f;
+
+  --sidebar: #0f171b;
+  --sidebar-foreground: #c9d3d6;
+  --sidebar-border: rgb(255 255 255 / 7%);
+  --sidebar-accent: #172228;
+  --sidebar-accent-foreground: #f2f6f5;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-warn: var(--warn);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss02";
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Numbers that update live: fixed-width digits so columns never jitter. */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
